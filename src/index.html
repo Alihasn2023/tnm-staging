@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="حاسبة مرحلة الورم حسب نظام TNM وجداول AJCC — تعمل بدون إنترنت">
+<meta name="theme-color" content="#3b3fb6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>حاسبة مرحلة الورم</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>حاسبة مرحلة الورم (TNM)</h1>
+<p class="sub">اختر نوع السرطان، وأدخل قيم T و N و M، فتظهر المرحلة فوراً حسب جداول AJCC.</p>
+</header>
+<div class="tabs" id="tabs" role="tablist"></div>
+<main class="grid">
+<section class="panel" id="inputs" aria-label="المدخلات"></section>
+<section class="out" aria-live="polite">
+<div class="res" id="res"></div>
+<h2 id="mxt"></h2>
+<div class="mx"><table id="mx"></table></div>
+<p class="note" id="mxn"></p>
+</section>
+</main>
+<section class="about" aria-labelledby="about-h">
+<h2 id="about-h">المرجع ونطاق الاستخدام</h2>
+<dl id="meta"></dl>
+</section>
+<div class="warn"><b>تنبيه طبي:</b> هذه أداة مساعدة للتعليم ودعم القرار، ولا تغني عن الحكم السريري ولا عن الرجوع لدليل AJCC الأصلي. أي مرحلة تخرجها الأداة يجب أن يراجعها الطبيب المعالج.</div>
+<footer>الإصدار <span dir="ltr">__VERSION__</span> · يعمل بالكامل على جهازك بدون إنترنت ولا يرسل أي بيانات</footer>
+</div>
+<script src="staging.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
