@@ -17,7 +17,8 @@
   const st = {
     breast: { pre: 'c', t: 'T2', n: 'N1', m: 'M0' },
     crc: { pre: 'p', t: 'T3', n: 'N1b', m: 'M0' },
-    lung: { pre: 'c', t: 'T2a', n: 'N0', m: 'M0' },
+    lung: { pre: 'c', t: 'T1c', n: 'N2a', m: 'M0' },
+    lung8: { pre: 'c', t: 'T1c', n: 'N2', m: 'M0' },
     prostate: { pre: 'c', t: 'T2b', n: 'N0', m: 'M0', psa: 8.4, gg: 2 }
   };
   let cur = 'breast';
@@ -26,8 +27,9 @@
   const compute = (k, t, n, m, x) => C[k].stage(t, n, m, x || st[k]);
 
   function tabs() {
-    $('tabs').innerHTML = Object.keys(C).map((k) =>
-      `<button class="tab" role="tab" id="tab-${k}" data-k="${k}" aria-selected="${k === cur}">${C[k].name}</button>`).join('');
+    const fam = C[cur].family || cur;
+    $('tabs').innerHTML = Object.keys(C).filter((k) => !C[k].hidden).map((k) =>
+      `<button class="tab" role="tab" id="tab-${k}" data-k="${k}" aria-selected="${(C[k].family || k) === fam}">${C[k].name}</button>`).join('');
   }
 
   function seg(axis, opts, val, label) {
@@ -39,7 +41,11 @@
 
   function inputs() {
     const c = C[cur], s = st[cur];
-    let h = `<div class="field"><div class="lab">نوع التصنيف</div><div class="seg">
+    const eds = c.family ? Object.keys(C).filter((k) => C[k].family === c.family) : [];
+    let h = eds.length > 1 ? `<div class="field"><div class="lab">الطبعة</div><div class="seg">${
+      eds.map((k) => `<button class="opt" id="ed-${k}" data-a="ed" data-v="${k}" aria-pressed="${k === cur}">${esc(C[k].edition)}</button>`).join('')
+    }</div><div class="desc">${C[cur].hidden ? 'للحالات المشخّصة قبل اعتماد الطبعة الأحدث' : 'الطبعة السارية حالياً'}</div></div>` : '';
+    h += `<div class="field"><div class="lab">نوع التصنيف</div><div class="seg">
       <button class="opt" id="pre-c" data-a="pre" data-v="c" aria-pressed="${s.pre === 'c'}">c سريري</button>
       <button class="opt" id="pre-p" data-a="pre" data-v="p" aria-pressed="${s.pre === 'p'}">p مرضي</button></div>
       <div class="desc">${s.pre === 'c' ? 'مبني على الفحص والتصوير والخزعة' : 'مبني على عينة الاستئصال الجراحي'}</div></div>`;
@@ -116,6 +122,7 @@
       render();
     } else if (b.dataset.a) {
       const a = b.dataset.a;
+      if (a === 'ed') { cur = b.dataset.v; render(); return; }
       st[cur][a] = a === 'gg' ? +b.dataset.v : b.dataset.v;
       update();
     } else if (b.id === 'copy') {

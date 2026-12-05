@@ -45,8 +45,8 @@ test('colorectal — AJCC 8th', () => {
   assert.equal(CANCERS.crc.stage('T1', 'N0', 'M1c')[0], 'IVC');
 });
 
-test('lung — AJCC 8th', () => {
-  grid('lung', ['N0', 'N1', 'N2', 'N3'], {
+test('lung — AJCC 8th (kept for older cases)', () => {
+  grid('lung8', ['N0', 'N1', 'N2', 'N3'], {
     Tis:  ['0',    '-',    '-',    '-'],
     T1mi: ['IA1',  'IIB',  'IIIA', 'IIIB'],
     T1a:  ['IA1',  'IIB',  'IIIA', 'IIIB'],
@@ -57,9 +57,31 @@ test('lung — AJCC 8th', () => {
     T3:   ['IIB',  'IIIA', 'IIIB', 'IIIC'],
     T4:   ['IIIA', 'IIIA', 'IIIB', 'IIIC']
   });
-  assert.equal(CANCERS.lung.stage('T1a', 'N0', 'M1a')[0], 'IVA');
-  assert.equal(CANCERS.lung.stage('T1a', 'N0', 'M1b')[0], 'IVA');
-  assert.equal(CANCERS.lung.stage('T1a', 'N0', 'M1c')[0], 'IVB');
+  assert.equal(CANCERS.lung8.stage('T1a', 'N0', 'M1a')[0], 'IVA');
+  assert.equal(CANCERS.lung8.stage('T1a', 'N0', 'M1b')[0], 'IVA');
+  assert.equal(CANCERS.lung8.stage('T1a', 'N0', 'M1c')[0], 'IVB');
+});
+
+// من جدول IASLC للطبعة التاسعة (Rami-Porta 2024) الذي أرسله المستخدم.
+// Tis و T1mi ليسا في الصورة: N0 فقط، كما في الطبعة الثامنة؛ مع N+ تعامل T1mi كـ T1.
+test('lung — AJCC Version 9', () => {
+  grid('lung', ['N0', 'N1', 'N2a', 'N2b', 'N3'], {
+    Tis:  ['0',    '-',    '-',    '-',    '-'],
+    T1mi: ['IA1',  'IIA',  'IIB',  'IIIA', 'IIIB'],
+    T1a:  ['IA1',  'IIA',  'IIB',  'IIIA', 'IIIB'],
+    T1b:  ['IA2',  'IIA',  'IIB',  'IIIA', 'IIIB'],
+    T1c:  ['IA3',  'IIA',  'IIB',  'IIIA', 'IIIB'],
+    T2a:  ['IB',   'IIB',  'IIIA', 'IIIB', 'IIIB'],
+    T2b:  ['IIA',  'IIB',  'IIIA', 'IIIB', 'IIIB'],
+    T3:   ['IIB',  'IIIA', 'IIIA', 'IIIB', 'IIIC'],
+    T4:   ['IIIA', 'IIIA', 'IIIB', 'IIIB', 'IIIC']
+  });
+  for (const n of ['N0', 'N1', 'N2a', 'N2b', 'N3']) {
+    assert.equal(CANCERS.lung.stage('T4', n, 'M1a')[0], 'IVA');
+    assert.equal(CANCERS.lung.stage('T4', n, 'M1b')[0], 'IVA');
+    assert.equal(CANCERS.lung.stage('T1a', n, 'M1c1')[0], 'IVB');
+    assert.equal(CANCERS.lung.stage('T1a', n, 'M1c2')[0], 'IVB');
+  }
 });
 
 test('prostate — AJCC 8th', () => {

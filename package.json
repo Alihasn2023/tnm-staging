@@ -1,6 +1,6 @@
 {
   "name": "tnm-staging",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "حاسبة مرحلة الورم حسب TNM وجداول AJCC، تعمل بدون إنترنت",
   "private": true,
   "license": "MIT",
